@@ -5,6 +5,9 @@
  * turns every label into a smear: phones get the 390px render of the same
  * slide, which is shown at roughly its real size. Dimensions are required so
  * the page doesn't jump while they load.
+ *
+ * `phone={false}` serves the one image everywhere, for a picture that is meant
+ * to look the same on every screen, such as a printed page.
  */
 export function StageShot({
   name,
@@ -19,7 +22,7 @@ export function StageShot({
   alt: string;
   caption?: string;
   desktop?: [number, number];
-  phone?: [number, number];
+  phone?: [number, number] | false;
   /** Break out of the text column on large screens, for an image whose labels need the room. */
   wide?: boolean;
 }) {
@@ -27,12 +30,14 @@ export function StageShot({
   return (
     <figure className={wide ? "not-prose my-6 lg:-mx-32" : "not-prose my-6"}>
       <picture>
-        <source
-          media="(max-width: 639px)"
-          srcSet={`${base}-phone.webp`}
-          width={phone[0]}
-          height={phone[1]}
-        />
+        {phone ? (
+          <source
+            media="(max-width: 639px)"
+            srcSet={`${base}-phone.webp`}
+            width={phone[0]}
+            height={phone[1]}
+          />
+        ) : null}
         {/* eslint-disable-next-line @next/next/no-img-element -- static, pre-sized screenshots */}
         <img
           src={`${base}-desktop.webp`}
