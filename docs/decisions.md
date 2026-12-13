@@ -682,3 +682,24 @@ tokens apply to live previews on the docs pages, which were previously dark-only
 light mode. `<RaceChart>` paints no background of its own, so `--pitch-chart-surface` has to be
 whatever is actually behind it: the docs theme defaults it to the page stage, and a card that draws
 its own stage overrides it alongside the background.
+
+### D25. The API reference has its own route and sidebar, and sidebar prefetch is off
+
+**Decision:** Each docs layout gets only the part of the page tree its pages need. The narrative
+docs, in `app/docs/(guides)/`, get the full tree with the API folder collapsed to one link.
+`/docs/api` (`app/docs/api/(index)/`) gets one link per package, and each package's pages
+(`app/docs/api/[pkg]/`) get that package alone. Every layout sets `sidebar={{ prefetch: false }}`.
+The trees are derived from `source.pageTree` in `lib/docs-trees.ts`.
+
+**Why:** Fumadocs serialises a layout's whole tree into every page it renders, in the HTML and the
+RSC payload. With ~680 links, 637 of them generated API pages, each narrative page shipped ~300 KB
+of HTML and ~200 KB of RSC for ~10 KB of content. On Vercel, prerendered pages are read from the
+ISR cache at 8 KB per read unit, and sidebar links prefetched each page's full RSC payload as they
+scrolled into view. Together that took the site past the Hobby plan's 1M ISR reads per 30 days on
+~170k requests, and made each deployment ~850 MB of prerendered output.
+
+**Consequences:** A layout can't see the URL below its own segment, so the split has to be in the
+routes, not a pathname check: one client layout choosing between trees would serialise all of them.
+The `[pkg]` segment is what lets a package's layout pick its tree. Only the API folder is
+special-cased, matched by URL through `isApiPage`, so a new top-level section or a new package
+needs nothing. Pages load on click rather than in advance.
