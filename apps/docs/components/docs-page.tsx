@@ -9,9 +9,12 @@ import { PitchPreview } from "@/components/pitch-preview";
 import { ImpectCredit } from "@/components/provider-credit";
 import { YouTubeClip } from "@/components/youtube-clip";
 
-export default async function Page(props: { params: Promise<{ slug?: string[] }> }) {
-  const params = await props.params;
-  const page = source.getPage(params.slug);
+/**
+ * One docs page, shared by the narrative and API routes. They are separate
+ * routes only so each can sit under its own layout and sidebar tree (D25).
+ */
+export function DocsPageView({ slug }: { slug?: string[] }) {
+  const page = source.getPage(slug);
   if (!page) notFound();
 
   const MDXContent = page.data.body;
@@ -36,10 +39,6 @@ export default async function Page(props: { params: Promise<{ slug?: string[] }>
   );
 }
 
-export function generateStaticParams() {
-  return source.generateParams();
-}
-
 /**
  * Per-page canonical + social metadata.
  *
@@ -50,11 +49,8 @@ export function generateStaticParams() {
  * one an indexer has two plausible URLs for the same content and picks for
  * itself.
  */
-export async function generateMetadata(props: {
-  params: Promise<{ slug?: string[] }>;
-}): Promise<Metadata> {
-  const params = await props.params;
-  const page = source.getPage(params.slug);
+export function docsPageMetadata(slug?: string[]): Metadata {
+  const page = source.getPage(slug);
   if (!page) notFound();
 
   const { title, description } = page.data;
