@@ -38,43 +38,35 @@ This post gives you the prompts in order and explains what each one is for.
 
 ## What you need
 
-- A laptop with [Node.js](https://nodejs.org) 22 or newer installed.
-- Claude Code or Codex. Both need a paid plan or API credits, and both ask you to sign in the first
-  time.
+- The Claude desktop app on a paid Claude plan, or the Codex app on a ChatGPT plan that includes
+  Codex. Both run on Mac and Windows.
 - Around 40 minutes. Our last run from an empty folder took 39.
 
-Open a terminal (Terminal on a Mac, or [WSL](https://learn.microsoft.com/windows/wsl/install) on
-Windows) and start the agent in a new, empty folder:
+That's all. You don't need to install anything else first. If the report needs extra software on
+your computer, the agent will tell you and ask before installing it.
 
-<Tabs items={["Claude Code", "Codex"]}>
-<Tab value="Claude Code">
+<Tabs items={["Claude", "Codex"]}>
+<Tab value="Claude">
 
-```bash
-npm install -g @anthropic-ai/claude-code
-mkdir euro-final-report && cd euro-final-report
-claude
-```
+Open the Claude app, go to the **Code** tab, choose **Local**, then **Open folder** and pick a new,
+empty folder.
 
 </Tab>
 <Tab value="Codex">
 
-```bash
-npm install -g @openai/codex
-mkdir euro-final-report && cd euro-final-report
-codex
-```
+Open the Codex app and start a new project in a new, empty folder.
 
 </Tab>
 </Tabs>
 
 Then send the prompts one at a time. Wait for the agent to finish each one, and read what it tells
-you before you send the next. It will ask permission to install things and run commands, which is
-normal. If something fails, paste the error back and ask it to fix it.
+you before you send the next. It will ask before it changes files or runs anything, which is normal,
+so say yes. If something fails, paste the error back and ask it to fix it.
 
 ## 1. Set the rules
 
-<Tabs items={["Claude Code", "Codex"]}>
-<Tab value="Claude Code">
+<Tabs items={["Claude", "Codex"]}>
+<Tab value="Claude">
 
 ```text title="Prompt"
 I'm a football analyst. I want a one-page post-match report on the Euro 2024 final, Spain v England, from StatsBomb's free data (match 3943043). It should be one HTML file I can email, print to a single PDF page, and read on a phone.
