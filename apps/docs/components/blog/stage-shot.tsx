@@ -48,7 +48,15 @@ export function StageShot({
         />
       </picture>
       {caption ? (
-        <figcaption className="mt-2 text-sm text-fd-muted-foreground">{caption}</figcaption>
+        <figcaption
+          className={
+            wide
+              ? "mt-2 text-sm text-fd-muted-foreground lg:mx-32"
+              : "mt-2 text-sm text-fd-muted-foreground"
+          }
+        >
+          {caption}
+        </figcaption>
       ) : null}
     </figure>
   );
