@@ -9,6 +9,7 @@ for React and Next.js instead of matplotlib.
 [![npm](https://img.shields.io/npm/v/@pitchkit/react)](https://www.npmjs.com/package/@pitchkit/react)
 [![CI](https://github.com/yribeiro/pitchkit/actions/workflows/ci.yml/badge.svg)](https://github.com/yribeiro/pitchkit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/yribeiro/pitchkit)
 [![X](https://img.shields.io/badge/X-%40pitchkitjs-000000?logo=x&logoColor=white)](https://x.com/pitchkitjs)
 [![Instagram](https://img.shields.io/badge/Instagram-%40pitchkitjs-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/pitchkitjs)
 
