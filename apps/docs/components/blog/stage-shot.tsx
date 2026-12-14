@@ -38,7 +38,6 @@ export function StageShot({
             height={phone[1]}
           />
         ) : null}
-        {/* eslint-disable-next-line @next/next/no-img-element -- static, pre-sized screenshots */}
         <img
           src={`${base}-desktop.webp`}
           alt={alt}
