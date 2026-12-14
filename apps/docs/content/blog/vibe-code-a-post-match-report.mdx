@@ -31,7 +31,7 @@ race, both teams' shots with set pieces marked, a final-third territory chart, a
 set-piece split, and a first-half pass network for each side. It's one file. You can open it in a
 browser, print it to a single page, or send it to a coach to read on their phone.
 
-A coding agent built it from ten short prompts and two follow-ups, and none of the code was written
+A coding agent built it from ten short prompts, and none of the code was written
 by hand. Vibe coding here means you describe what you want in plain English and the agent writes the
 code. You still do the analyst's job, which is deciding what goes on the page and checking what
 comes back. This post gives you the prompts in order and explains what each one is for.
@@ -191,7 +191,7 @@ and it took the bar out.
 ## 5. The xG race
 
 ```text title="Prompt"
-Add an xG race chart across the match, with the goals marked and the scorers named.
+Add an xG race chart across the match, with the goals marked and each scorer's name right next to their goal, clear of both lines.
 ```
 
 <StageShot
@@ -210,21 +210,21 @@ Read it with the score in mind. Spain led from the 47th minute, and a side that'
 deeper, so the gap after that point is partly about game state. A coach reading 1.79 against 0.73
 will take it as "we deserved it". Say so if that's not quite the story.
 
-The screenshots in this post show each chart as it ended up. In the first version the scorers' names
-sat under this chart, and a follow-up after the run moved them next to their goals; see
-[Tidying up](#tidying-up).
+Naming the scorers is easy to ask for and easy to get wrong. Left to itself, the agent put the names in
+a row under the chart with dotted lines up to the goals, and one line ran through another name.
+Saying where the names go, and what they must stay clear of, gets it right first time.
 
 ## 6. The shot maps
 
 ```text title="Prompt"
-Add a shot map for each team: bigger circles for bigger chances, goals in white, and set-piece shots marked differently from open play. Hover on a laptop or tap on a phone to see the player, minute, xG and whether it came from a set piece, and check that tapping really works.
+Add a shot map for each team, Spain's above England's, with a short key in the panel heading: bigger circles for bigger chances, goals in white, and set-piece shots marked differently from open play. Hover on a laptop or tap on a phone to see the player, minute, xG and whether it came from a set piece, and check that tapping really works.
 ```
 
 <StageShot
   name="s06"
   wide
   alt="The page with shot maps for both teams, set-piece shots drawn as rings and open-play shots as solid circles"
-  caption="The shot maps, with set-piece shots drawn as rings. The table beside them comes from step 7."
+  caption="The shot maps, with set-piece shots drawn as rings. The table beside them comes in step 7."
   desktop={[1280, 877]}
   phone={[382, 797]}
 />
@@ -245,7 +245,7 @@ right.
 ## 7. Territory and set pieces
 
 ```text title="Prompt"
-Add a final-third territory chart: for each minute, Spain's touches (passes, carries and shots) in the final third minus England's, smoothed over three minutes, with a scale and a key for the icons. Say in a note that it's our own measure, not a StatsBomb one. Underneath, split each team's shots and xG into open play and set pieces.
+Add a final-third territory chart: for each minute, Spain's touches (passes, carries and shots) in the final third minus England's, smoothed over three minutes, with a scale and a key for the icons. Say in a note that it's our own measure, not a StatsBomb one. Then, in the Shots panel beside each team's map, split its shots and xG into open play and set pieces.
 ```
 
 <StageShot
@@ -262,7 +262,7 @@ dangerous a team was, so the name says territory. The prompt also defines a touc
 touch" can count a pass, a carry and a reception by the same player as three. If you invent a
 measure, put the definition on the page.
 
-The table is the one we'd show a coach. A follow-up later moved it beside the shot maps. England's 0.73 xG came mostly from set pieces:
+The table is the one we'd show a coach. It sits beside the shot maps it describes, so the territory chart gets its whole panel. England's 0.73 xG came mostly from set pieces:
 0.46 from four set-piece shots against 0.27 from five in open play. Spain's came almost all from
 open play. We checked that against StatsBomb's own play-pattern field, which tags each move by how
 it started, and it says the same thing more strongly.
@@ -270,7 +270,7 @@ it started, and it says the same thing more strongly.
 ## 8. The pass networks
 
 ```text title="Prompt"
-Add a pass network for each team's starting XI, both covering the first half so they can be compared. Place each player at the average spot where they passed and received the ball, size the circles by passes, draw lines between pairs with 4 or more completed passes, and label them with surnames.
+Add a pass network for each team's starting XI, both covering the first half so they can be compared. Place each player at the average spot where they passed and received the ball, size the circles by passes, draw lines between pairs with 4 or more completed passes, and label them with surnames. Mark the attacking direction with a small arrow in the corner of the pitch, write the first half as 1H, and draw the key under each pitch: a small and a large circle for number of passes, and two joined circles for 4+ completed passes.
 ```
 
 <StageShot
@@ -341,26 +341,9 @@ definitions. Before you send the report, check three numbers yourself against a 
 didn't produce, such as your data platform or the match centre. Then read the takeaways once more,
 because a coach will quote them back to you.
 
-## Tidying up
-
-Once you've seen the whole report, a few things will bug you. That's normal, and each one is a short
-prompt. We sent two. The first fixed the xG race, where Oyarzabal's dotted line ran through Palmer's
-label:
-
-```text title="Prompt"
-On the xG race, the scorers' names sit under the chart and Oyarzabal's dotted line runs through Palmer's label. Put each name right next to its goal dot instead, clear of both lines and of each other, with no dotted lines, on the laptop, the phone and the PDF. Don't change anything else on the page.
-```
-
-The second gave the territory chart more room and put the set-piece table next to the shots it
-describes:
-
-```text title="Prompt"
-Two layout changes. In the Shots panel, stack England's map under Spain's and remove the key row underneath; put a short key in the panel heading instead, like the territory panel has. Then move the open-play and set-piece table out of the territory panel and into the Shots panel, beside the maps, so the territory chart gets the whole of its panel. Make sure nothing is cut off at the edges, on the laptop, the phone and the PDF. Don't change anything else.
-```
-
-"Don't change anything else" keeps a fix contained. Both times the agent compared the whole page
-before and after, found nothing had moved outside the panels it was asked to touch, and ran the step
-10 checks again. Do the same after any change: a layout fix can still knock a number out of place.
+If something bugs you once you've seen the whole page, ask for the fix in one short prompt and end it
+with "Don't change anything else". Then ask the agent to run the step 10 checks again, because a
+layout fix can still knock a number out of place.
 
 ## Sending it
 
