@@ -247,3 +247,133 @@
 .prose pre .line {
   min-height: 1lh;
 }
+
+/*
+ * "New on the blog" card (components/blog/new-post-toast.tsx). The bar's
+ * animation is the card's timer: it closes when the bar runs out. Hover,
+ * keyboard focus or an opened preview pauses it. With reduced motion the bar
+ * and the timeout are both off, so the card stays until it is closed.
+ *
+ * With a mouse, hovering opens the card into a link preview: it widens and the
+ * image and description unfold, on a long ease-out so it settles rather than
+ * snaps. Touch screens get a button that opens it at once, with no motion.
+ */
+.pitchkit-announce {
+  --pitchkit-announce-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  animation: pitchkit-announce-in 200ms ease-out;
+}
+
+@media (min-width: 640px) {
+  .pitchkit-announce {
+    left: auto;
+    width: 22rem;
+  }
+}
+
+/* Collapsing to zero height via a 0fr grid row lets the height animate. */
+.pitchkit-announce__preview {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.pitchkit-announce__preview-inner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.pitchkit-announce[data-expanded] .pitchkit-announce__preview {
+  grid-template-rows: 1fr;
+}
+
+.pitchkit-announce[data-expanded] .pitchkit-announce__preview-inner {
+  opacity: 1;
+}
+
+.pitchkit-announce__timer {
+  transform-origin: left;
+  animation: pitchkit-announce-timer 8s linear forwards;
+}
+
+.pitchkit-announce:hover .pitchkit-announce__timer,
+.pitchkit-announce:focus-within .pitchkit-announce__timer,
+.pitchkit-announce[data-expanded] .pitchkit-announce__timer {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pitchkit-announce__grow {
+    display: none;
+  }
+
+  /* Closing: a little quicker than opening, and the content fades first. */
+  .pitchkit-announce {
+    transition: width 320ms var(--pitchkit-announce-ease);
+  }
+
+  .pitchkit-announce__preview {
+    transition: grid-template-rows 320ms var(--pitchkit-announce-ease);
+  }
+
+  .pitchkit-announce__preview-inner {
+    transition: opacity 150ms ease-out;
+  }
+
+  .pitchkit-announce:is(:hover, :focus-within) {
+    transition-duration: 520ms;
+  }
+
+  .pitchkit-announce:is(:hover, :focus-within) .pitchkit-announce__preview {
+    grid-template-rows: 1fr;
+    transition-duration: 520ms;
+  }
+
+  .pitchkit-announce:is(:hover, :focus-within) .pitchkit-announce__preview-inner {
+    opacity: 1;
+    transition: opacity 280ms ease-out 140ms;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 640px) {
+  .pitchkit-announce:is(:hover, :focus-within) {
+    width: 26rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pitchkit-announce,
+  .pitchkit-announce__timer {
+    animation: none;
+  }
+
+  .pitchkit-announce__timer {
+    display: none;
+  }
+
+  .pitchkit-announce,
+  .pitchkit-announce *,
+  .pitchkit-announce:is(:hover, :focus-within),
+  .pitchkit-announce:is(:hover, :focus-within) * {
+    transition: none;
+  }
+}
+
+@keyframes pitchkit-announce-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pitchkit-announce-timer {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
