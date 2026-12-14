@@ -46,6 +46,11 @@ export const blog = defineCollections({
      * Setting it turns on /blog/<slug>/report, which shows the file in the site.
      */
     report: z.string().optional(),
+    /**
+     * A 40:21 preview image in public/, e.g. /blog/<slug>/card.webp. Shown in
+     * the site-wide "new on the blog" card when it opens up.
+     */
+    image: z.string().optional(),
   }),
 });
 

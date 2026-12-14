@@ -2,7 +2,9 @@ import { Analytics } from "@vercel/analytics/next";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { NewPostToast } from "@/components/blog/new-post-toast";
 import { PostHogProvider } from "@/components/posthog-provider";
+import { blogPostsByDate, formatPostDate } from "@/lib/source";
 import { SEARCH_DESCRIPTION, SITE_URL as SITE, SUBHEAD, TAGLINE, X_HANDLE } from "@/lib/site";
 import "./globals.css";
 
@@ -74,6 +76,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  // The newest post drives the "new on the blog" card, so publishing a post is
+  // all it takes to announce it.
+  const latest = blogPostsByDate()[0];
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
@@ -83,7 +88,21 @@ export default function RootLayout({ children }: { children: ReactNode }) {
          * to light or system via the theme toggle.
          */}
         <PostHogProvider>
-          <RootProvider theme={{ defaultTheme: "dark" }}>{children}</RootProvider>
+          <RootProvider theme={{ defaultTheme: "dark" }}>
+            {children}
+            {latest ? (
+              <NewPostToast
+                post={{
+                  title: latest.data.title,
+                  description: latest.data.description,
+                  url: latest.url,
+                  date: latest.data.date,
+                  dateLabel: formatPostDate(latest.data.date),
+                  image: latest.data.image,
+                }}
+              />
+            ) : null}
+          </RootProvider>
         </PostHogProvider>
         <Analytics />
       </body>
