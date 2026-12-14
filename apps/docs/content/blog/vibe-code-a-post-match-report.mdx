@@ -31,10 +31,10 @@ race, both teams' shots with set pieces marked, a final-third territory chart, a
 set-piece split, and a first-half pass network for each side. It's one file. You can open it in a
 browser, print it to a single page, or send it to a coach to read on their phone.
 
-A coding agent built it from ten short prompts, and none of the code was written by hand. Vibe
-coding here means you describe what you want in plain English and the agent writes the code. You
-still do the analyst's job, which is deciding what goes on the page and checking what comes back.
-This post gives you the prompts in order and explains what each one is for.
+A coding agent built it from ten short prompts and one follow-up, and none of the code was written
+by hand. Vibe coding here means you describe what you want in plain English and the agent writes the
+code. You still do the analyst's job, which is deciding what goes on the page and checking what
+comes back. This post gives you the prompts in order and explains what each one is for.
 
 ## What you need
 
@@ -206,6 +206,17 @@ of the chances. Spain are ahead from their first shot and pull clear after half-
 Read it with the score in mind. Spain led from the 47th minute, and a side that's ahead often sits
 deeper, so the gap after that point is partly about game state. A coach reading 1.79 against 0.73
 will take it as "we deserved it". Say so if that's not quite the story.
+
+In this screenshot the scorers' names sit under the chart. In the finished report Oyarzabal's dotted
+line ran through Palmer's label, so after the run we sent one more prompt:
+
+```text title="Prompt"
+On the xG race, the scorers' names sit under the chart and Oyarzabal's dotted line runs through Palmer's label. Put each name right next to its goal dot instead, clear of both lines and of each other, with no dotted lines, on the laptop, the phone and the PDF. Don't change anything else on the page.
+```
+
+Asking for a fix like this once you've seen the result is normal, and "don't change anything else"
+keeps it contained. The agent compared the whole page before and after, and nothing outside the xG
+race had moved.
 
 ## 6. The shot maps
 
