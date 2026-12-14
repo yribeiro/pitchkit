@@ -49,7 +49,11 @@ export default async function BlogPost(props: { params: Promise<{ slug: string }
             pre: (props) => {
               const isPrompt = props.title === "Prompt";
               return (
-                <CodeBlock {...props}>
+                <CodeBlock
+                  {...props}
+                  // A prompt is read in full, so don't cap it in a scroll box.
+                  viewportProps={isPrompt ? { className: "max-h-none" } : undefined}
+                >
                   <Pre
                     className={
                       isPrompt
