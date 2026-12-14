@@ -71,7 +71,7 @@ so say yes. If something fails, paste the error back and ask it to fix it.
 ```text title="Prompt"
 I'm a football analyst. I want a one-page post-match report on the Euro 2024 final, Spain v England, from StatsBomb's free data (match 3943043). It should be one HTML file I can email, print to a single PDF page, and read on a phone.
 
-Set it up with Vite, React and PitchKit (@pitchkit/react, @pitchkit/core, @pitchkit/data-providers). Run `npx @pitchkit/react skills install` and read the skill before writing any PitchKit code. Don't guess PitchKit's API.
+Use PitchKit for the charts: install @pitchkit/react, @pitchkit/core and @pitchkit/data-providers, run `npx @pitchkit/react skills install`, and read the skill before writing any PitchKit code. Don't guess PitchKit's API.
 
 Save these rules to CLAUDE.md and follow them at every step:
 - Every number comes from the data, worked out in code. Nothing from memory.
@@ -85,7 +85,7 @@ Save these rules to CLAUDE.md and follow them at every step:
 ```text title="Prompt"
 I'm a football analyst. I want a one-page post-match report on the Euro 2024 final, Spain v England, from StatsBomb's free data (match 3943043). It should be one HTML file I can email, print to a single PDF page, and read on a phone.
 
-Set it up with Vite, React and PitchKit (@pitchkit/react, @pitchkit/core, @pitchkit/data-providers). Run `npx @pitchkit/react skills install --dir .agents/skills` and read the skill before writing any PitchKit code. Don't guess PitchKit's API.
+Use PitchKit for the charts: install @pitchkit/react, @pitchkit/core and @pitchkit/data-providers, run `npx @pitchkit/react skills install --dir .agents/skills`, and read the skill before writing any PitchKit code. Don't guess PitchKit's API.
 
 Save these rules to AGENTS.md and follow them at every step:
 - Every number comes from the data, worked out in code. Nothing from memory.
@@ -96,13 +96,15 @@ Save these rules to AGENTS.md and follow them at every step:
 </Tab>
 </Tabs>
 
-You don't need to follow the middle paragraph. It names the tools the agent should build with, and
-you can paste it as it is. The same goes for the design details in step 2.
+The middle paragraph tells the agent to use PitchKit, the charting library, and to read its
+instructions for agents before writing anything. PitchKit is new enough that no agent has learned
+it, so without that step agents tend to invent chart code that doesn't work. You can paste it as it
+is. You don't need to choose any other tools: told that the report has to be one file that works
+offline, the agent picked a light setup for that on its own.
 
-What matters is the first paragraph, which says what you want, and the three rules at the end. The
-agent saves the rules to a file and reads them again before every step, which is why the rest of the
-prompts can be a sentence or two long. Each rule is there because of something that went wrong in
-our test runs:
+The three rules at the end matter most. The agent saves them to a file and reads them again before
+every step, which is why the rest of the prompts can be a sentence or two long. Each rule is there
+because of something that went wrong in our test runs:
 
 - **Every number comes from the data.** The agent has read about this match, and left alone it will
   type 2–1 into the header from memory. That's usually right, which is why you wouldn't notice on
@@ -117,7 +119,7 @@ our test runs:
 ```text title="Prompt"
 Lay out the empty page, like StatsBomb's one-page match reports: a header, then a grid of empty panels for key numbers, an xG race, both teams' shots, final-third territory, and a pass network for each team. On a laptop it's an A4 landscape page. On a phone the panels stack in one column, with 24px of space at the sides. If the page gets full later, move notes to a footer and shrink charts rather than drop anything.
 
-Make it look like PitchKit: dark background (#0a0a0a), white and grey text, Spain in deep yellow (#ca8a04), England blue (#3b82f6), goals in white. Team colours go on chart marks and big text only; small text stays white or grey. Put each team's flag beside its name, from the open-source flag-icons package (Spain is es, England is gb-eng). Keep it minimal: three text sizes, none smaller than 13px (chart labels included), no heavy bold, no shadows. Theme PitchKit through its CSS variables, including the chart ones, so everything reads on a dark page. Credit StatsBomb and flag-icons at the bottom.
+Make it look like PitchKit: dark background (#0a0a0a), white and grey text, Spain in deep yellow (#ca8a04), England blue (#3b82f6), goals in white. Team colours go on chart marks and big text only; small text stays white or grey. Put each team's flag beside its name, from the open-source flag-icons package (Spain is es, England is gb-eng). Keep it minimal and easy to read: a few text sizes, nothing smaller than 13px (chart labels included), no heavy bold, no shadows, and make sure the charts read well on a dark page. Credit StatsBomb and flag-icons at the bottom.
 ```
 
 <StageShot
