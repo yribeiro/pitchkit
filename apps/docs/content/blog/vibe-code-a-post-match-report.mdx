@@ -41,7 +41,7 @@ comes back. This post gives you the prompts in order and explains what each one 
 - The [Claude desktop app](https://claude.com/download) on a paid Claude plan, or the
   [Codex app](https://developers.openai.com/codex/app) on a ChatGPT plan that includes Codex. Both
   run on Mac and Windows.
-- Around 40 minutes. Our last run from an empty folder took 39.
+- Around half an hour. Our last two runs from an empty folder took 24 and 39 minutes.
 
 That's all. You don't need to install anything else first. If the report needs extra software on
 your computer, the agent will tell you and ask before installing it.
@@ -212,12 +212,14 @@ will take it as "we deserved it". Say so if that's not quite the story.
 
 Naming the scorers is easy to ask for and easy to get wrong. Left to itself, the agent put the names in
 a row under the chart with dotted lines up to the goals, and one line ran through another name.
-Saying where the names go, and what they must stay clear of, gets it right first time.
+Saying where the names go, and what they must stay clear of, gets the right layout. The agent
+still had to nudge a label off a line, which it spotted in its own screenshots, as the step 1 rule
+asks.
 
 ## 6. The shot maps
 
 ```text title="Prompt"
-Add a shot map for each team, Spain's above England's, with a short key in the panel heading: bigger circles for bigger chances, goals in white, and set-piece shots marked differently from open play. Hover on a laptop or tap on a phone to see the player, minute, xG and whether it came from a set piece, and check that tapping really works.
+Add a shot map for each team, Spain's above England's, with a short key in the panel heading: bigger circles for bigger chances, goals in white, and set-piece shots marked differently from open play. Count a shot as a set piece if it comes within 10 seconds of a corner or free kick in the same move, and print that rule on the page. Hover on a laptop or tap on a phone to see the player, minute, xG and whether it came from a set piece, and check that tapping really works.
 ```
 
 <StageShot
@@ -232,10 +234,10 @@ Add a shot map for each team, Spain's above England's, with a short key in the p
 Asking for set pieces raised a question the agent had to answer. In StatsBomb's data every one of
 the 25 shots in this match is labelled "Open Play", because that label describes the shot itself,
 and it only says otherwise for a shot taken straight from a free kick, corner or penalty. PitchKit's
-own set-piece check reads that label, so it found none. The agent wrote its own rule instead: a shot
-counts as a set piece if it comes within 10 seconds of a corner or free kick in the same move. The
-rule is printed at the bottom of the page, because whichever rule you pick changes the numbers and a
-coach should be able to see it.
+own set-piece check reads that label, so it finds none. Left to choose, agents pick different
+rules: in two of our runs England's set-piece xG came out as 0.46 and 0.57. So the prompt gives the
+rule, and asks for it on the page, because whichever rule you pick changes the numbers and a coach
+should be able to see it.
 
 Phones can't hover, and PitchKit's tooltips only respond to a mouse, so the agent built its own tap
 version and tested every shot with an emulated finger. We haven't tried it on a real phone yet. The
@@ -245,7 +247,7 @@ right.
 ## 7. Territory and set pieces
 
 ```text title="Prompt"
-Add a final-third territory chart: for each minute, Spain's touches (passes, carries and shots) in the final third minus England's, smoothed over three minutes, with a scale and a key for the icons. Say in a note that it's our own measure, not a StatsBomb one. Then, in the Shots panel beside each team's map, split its shots and xG into open play and set pieces.
+Add a final-third territory chart: for each minute, Spain's touches (passes, carries and shots) in the final third minus England's, smoothed over three minutes, with a scale and a key for the icons. Say in a note that it's our own measure, not a StatsBomb one. Then, in the Shots panel, split each team's shots and xG into open play and set pieces, beside its map on a laptop and under it on a phone.
 ```
 
 <StageShot
@@ -325,7 +327,7 @@ would get 5.7. It printed 5.7.
 Check it before I send it:
 - Work out every number again from the raw data with a separate script, and list anything that doesn't match the page.
 - Open it with the internet off and make sure everything still shows.
-- Print the laptop layout to PDF on one A4 landscape page, and save it as report.pdf next to the HTML.
+- Print the laptop layout to PDF on one A4 landscape page, save it as report.pdf next to the HTML, and check it matches the laptop screenshot.
 - Read the takeaways again and fix anything that claims more than the numbers show.
 ```
 
