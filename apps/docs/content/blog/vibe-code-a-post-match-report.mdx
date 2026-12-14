@@ -31,7 +31,7 @@ race, both teams' shots with set pieces marked, a final-third territory chart, a
 set-piece split, and a first-half pass network for each side. It's one file. You can open it in a
 browser, print it to a single page, or send it to a coach to read on their phone.
 
-A coding agent built it from ten short prompts and one follow-up, and none of the code was written
+A coding agent built it from ten short prompts and two follow-ups, and none of the code was written
 by hand. Vibe coding here means you describe what you want in plain English and the agent writes the
 code. You still do the analyst's job, which is deciding what goes on the page and checking what
 comes back. This post gives you the prompts in order and explains what each one is for.
@@ -207,16 +207,8 @@ Read it with the score in mind. Spain led from the 47th minute, and a side that'
 deeper, so the gap after that point is partly about game state. A coach reading 1.79 against 0.73
 will take it as "we deserved it". Say so if that's not quite the story.
 
-In this screenshot the scorers' names sit under the chart. In the finished report Oyarzabal's dotted
-line ran through Palmer's label, so after the run we sent one more prompt:
-
-```text title="Prompt"
-On the xG race, the scorers' names sit under the chart and Oyarzabal's dotted line runs through Palmer's label. Put each name right next to its goal dot instead, clear of both lines and of each other, with no dotted lines, on the laptop, the phone and the PDF. Don't change anything else on the page.
-```
-
-Asking for a fix like this once you've seen the result is normal, and "don't change anything else"
-keeps it contained. The agent compared the whole page before and after, and nothing outside the xG
-race had moved.
+In this screenshot the scorers' names sit under the chart. They moved next to their goals in a
+follow-up after the run, covered in [Tidying up](#tidying-up).
 
 ## 6. The shot maps
 
@@ -264,7 +256,7 @@ dangerous a team was, so the name says territory. The prompt also defines a touc
 touch" can count a pass, a carry and a reception by the same player as three. If you invent a
 measure, put the definition on the page.
 
-The table underneath is the one we'd show a coach. England's 0.73 xG came mostly from set pieces:
+The table is the one we'd show a coach. A follow-up later moved it beside the shot maps. England's 0.73 xG came mostly from set pieces:
 0.46 from four set-piece shots against 0.27 from five in open play. Spain's came almost all from
 open play. We checked that against StatsBomb's own play-pattern field, which tags each move by how
 it started, and it says the same thing more strongly.
@@ -340,6 +332,27 @@ The script is still the agent marking its own work, though, and it checks the su
 definitions. Before you send the report, check three numbers yourself against a source the agent
 didn't produce, such as your data platform or the match centre. Then read the takeaways once more,
 because a coach will quote them back to you.
+
+## Tidying up
+
+Once you've seen the whole report, a few things will bug you. That's normal, and each one is a short
+prompt. We sent two. The first fixed the xG race, where Oyarzabal's dotted line ran through Palmer's
+label:
+
+```text title="Prompt"
+On the xG race, the scorers' names sit under the chart and Oyarzabal's dotted line runs through Palmer's label. Put each name right next to its goal dot instead, clear of both lines and of each other, with no dotted lines, on the laptop, the phone and the PDF. Don't change anything else on the page.
+```
+
+The second gave the territory chart more room and put the set-piece table next to the shots it
+describes:
+
+```text title="Prompt"
+Two layout changes. In the Shots panel, stack England's map under Spain's and remove the key row underneath; put a short key in the panel heading instead, like the territory panel has. Then move the open-play and set-piece table out of the territory panel and into the Shots panel, beside the maps, so the territory chart gets the whole of its panel. Make sure nothing is cut off at the edges, on the laptop, the phone and the PDF. Don't change anything else.
+```
+
+"Don't change anything else" keeps a fix contained. Both times the agent compared the whole page
+before and after, found nothing had moved outside the panels it was asked to touch, and ran the step
+10 checks again. Do the same after any change: a layout fix can still knock a number out of place.
 
 ## Sending it
 
