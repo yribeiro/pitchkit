@@ -19,6 +19,11 @@ import { useEffect, useId, useState } from "react";
 const NEW_FOR_DAYS = 30;
 /** Wait before showing, so the card doesn't compete with the page loading. */
 const SHOW_AFTER_MS = 1200;
+/**
+ * TEMPORARY, for testing on the preview deployment: show the card on every
+ * page load, ignoring whether it has been seen. Set back to false before merge.
+ */
+const SHOW_EVERY_VISIT = true;
 
 export type NewPost = {
   title: string;
@@ -65,7 +70,7 @@ export function NewPostToast({ post }: { post: NewPost }) {
     if (pathname.startsWith("/blog")) return;
     const ageDays = (Date.now() - Date.parse(`${post.date}T00:00:00Z`)) / 86_400_000;
     if (!(ageDays >= 0 && ageDays <= NEW_FOR_DAYS)) return;
-    if (alreadySeen(post.url)) return;
+    if (!SHOW_EVERY_VISIT && alreadySeen(post.url)) return;
     const timer = window.setTimeout(() => {
       markSeen(post.url);
       setOpen(true);
