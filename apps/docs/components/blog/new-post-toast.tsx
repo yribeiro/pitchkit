@@ -5,14 +5,15 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 
 /**
- * A small "new on the blog" card, shown once per visitor per post.
+ * A small "new on the blog" card. It shows on every visit to the home page,
+ * and on the first page of each new browser session wherever that lands
+ * (blog pages excepted). Within a session, other pages don't show it again.
  *
  * Kept deliberately quiet, following the usual guidance for promotional
- * notices: it never blocks the page or takes focus, it shows once and is
- * remembered, it hides itself after a few seconds, and the countdown pauses
- * while the pointer or keyboard focus is on it, so nobody loses it mid-read
- * (WCAG 2.2.1). With reduced motion there is no moving bar and no timeout:
- * the card stays until it is closed.
+ * notices: it never blocks the page or takes focus, it hides itself after a
+ * few seconds, and the countdown pauses while the pointer or keyboard focus
+ * is on it, so nobody loses it mid-read (WCAG 2.2.1). With reduced motion
+ * there is no moving bar and no timeout: the card stays until it is closed.
  */
 
 /** How long a post counts as new. After this the card stops appearing. */
@@ -32,22 +33,23 @@ export type NewPost = {
   image?: string;
 };
 
+// sessionStorage lasts as long as the tab, so "seen" resets with each new session.
 const seenKey = (url: string) => `pitchkit:seen-post:${url}`;
 
-function alreadySeen(url: string) {
+function seenThisSession(url: string) {
   try {
-    return window.localStorage.getItem(seenKey(url)) !== null;
+    return window.sessionStorage.getItem(seenKey(url)) !== null;
   } catch {
-    // Storage blocked: treat as seen rather than show it on every page.
+    // Storage blocked: fall back to the home page only.
     return true;
   }
 }
 
-function markSeen(url: string) {
+function markSeenThisSession(url: string) {
   try {
-    window.localStorage.setItem(seenKey(url), "1");
+    window.sessionStorage.setItem(seenKey(url), "1");
   } catch {
-    // Nothing to do: the card just won't be remembered.
+    // Nothing to do.
   }
 }
 
@@ -59,15 +61,14 @@ export function NewPostToast({ post }: { post: NewPost }) {
   const previewId = useId();
 
   useEffect(() => {
-    // Readers already on the blog don't need telling about it, and anyone who
-    // has opened the post has seen what the card would point to.
-    if (pathname.startsWith(post.url)) markSeen(post.url);
+    // Readers already on the blog don't need telling about it.
     if (pathname.startsWith("/blog")) return;
     const ageDays = (Date.now() - Date.parse(`${post.date}T00:00:00Z`)) / 86_400_000;
     if (!(ageDays >= 0 && ageDays <= NEW_FOR_DAYS)) return;
-    if (alreadySeen(post.url)) return;
+    if (pathname !== "/" && seenThisSession(post.url)) return;
     const timer = window.setTimeout(() => {
-      markSeen(post.url);
+      markSeenThisSession(post.url);
+      setExpanded(false);
       setOpen(true);
     }, SHOW_AFTER_MS);
     return () => window.clearTimeout(timer);
