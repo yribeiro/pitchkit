@@ -1,8 +1,8 @@
 ---
 title: How to vibe code a player feedback page
 description:
-  Seven prompts and two follow-ups build a one-page feedback sheet a player can read on their phone.
-  The example is Lamine Yamal in the Euro 2024 final, compared only with his own earlier games.
+  Turn one match into a page a player can read on their phone, with what they did, which moments to
+  watch back and what to talk about next. The example is Lamine Yamal in the Euro 2024 final.
 date: "2026-12-22"
 author: Yohahn Ribeiro
 series: Vibe coding football analysis
@@ -23,37 +23,29 @@ image: /blog/vibe-code-a-player-feedback-page/card.webp
 <ReportLink
   slug="vibe-code-a-player-feedback-page"
   title="Open the feedback page"
-  description="Try it on your phone, which is what it was designed for. There's a link back to this post."
+  description="Try it on your phone, which is what it was designed for. Opens here, with a link back to this post."
   pdf="yamal-feedback.pdf"
 />
 
-[Part 1, the post-match report](/blog/vibe-code-a-post-match-report), and
-[part 2, the opposition report](/blog/vibe-code-an-opposition-report), were for coaches. This page is
-for a player. It shows where he got the ball, what
-he did next, which moments to watch back, and three short pieces of feedback. You don't need to have
-read the other two.
+[Part 1](/blog/vibe-code-a-post-match-report) and [part 2](/blog/vibe-code-an-opposition-report) of
+this series made reports for coaches. This one is for the player. It shows him where he got the ball,
+what he did with it, which moments to watch back, and what to talk about next.
 
-The example is Lamine Yamal in the Euro 2024 final, because StatsBomb publish
-[the data](https://github.com/statsbomb/open-data) free and you may remember the game. It's a worked
-example. We aren't his coaches, and the data doesn't show what he was asked to do, or anything he did
-without the ball. Swap in your own player and you have the page you'd actually send.
-
-A coding agent, an AI app that writes and runs code on your computer, does the building. You do the
-analyst's job: decide what goes on the page, and check what comes back.
+The example is Lamine Yamal in the Euro 2024 final, because the data is free and you probably remember
+the game. We aren't his coaches, and the data can't tell us what he was asked to do or how he moved
+without the ball. With your own player, you'd know both.
 
 ## What you need
 
 - The [Claude desktop app](https://claude.com/download) on a paid plan, or the
-  [Codex app](https://developers.openai.com/codex/app) on a ChatGPT plan that includes Codex. We ran
-  these prompts with Claude, and haven't yet run this set in Codex.
-- A new, empty folder, opened in the app.
-  [Part 1 shows how](/blog/vibe-code-a-post-match-report#what-you-need). The agent asks before it
-  changes files or runs anything, which is normal, so say yes.
-- About half an hour. The agent worked for around 11 minutes in our run. The rest is you reading its
-  answers, which is the part that matters.
+  [Codex app](https://developers.openai.com/codex/app) on a ChatGPT plan that includes it. Both are
+  coding agents: you describe what you want, and they write the code. We used Claude for this one and haven't run it in Codex. If you use Codex, change `CLAUDE.md` to `AGENTS.md` in the first prompt and add `--dir .agents/skills` to the end of its install command.
+- A new, empty folder, opened in the app. [Part 1](/blog/vibe-code-a-post-match-report#what-you-need)
+  shows how.
+- About half an hour, most of it spent reading what comes back.
 
-Send the prompts one at a time, and read each answer before you send the next. If something fails,
-paste the error back and ask the agent to fix it.
+The match data is [StatsBomb's](https://github.com/statsbomb/open-data). Send the prompts one at a
+time and read each answer before you send the next.
 
 ## 1. Set the rules
 
@@ -73,31 +65,20 @@ Save these rules to CLAUDE.md and follow them at every step:
 Only set up the project and save the rules for now. Don't build the page yet: I'll take you through it one step at a time.
 ```
 
-The second paragraph tells the agent to use PitchKit, a free library for drawing football charts, and
-to read its instructions first. You can paste it as it is.
-In Codex, change two things: `CLAUDE.md` becomes `AGENTS.md`, and the install command becomes
-`npx @pitchkit/react skills install --dir .agents/skills`.
+Three of these rules make it a page for a player:
 
-The rules do most of the work, and three of them are new in this post:
+- **Talk to him.** He'll read "you received 39 passes". He won't read "Yamal registered 39 receptions".
+- **Give the minute.** Then he can find the clip.
+- **Compare him with himself.** His own earlier games are a fairer test than another player's, and one
+  he's more likely to accept.
 
-- **Write to the player.** "You received 39 passes" is something a player will read. "Yamal registered
-  39 receptions" isn't.
-- **Give the minute.** A player can use feedback when they can find the clip.
-- **Compare him only with his own games.** A fair ranking against other players needs far more games
-  than one tournament. His own earlier games are a comparison he'll accept.
-
-Keep the last line. In our first try we left it out, and the agent designed and built its own version
-of the whole page before we'd asked for anything.
-
-**Check:** the agent says the project is set up and the rules are saved, and nothing more.
+The PitchKit paragraph gives the agent its pitches and charts, so you can paste it as it is.
 
 ## 2. Look at his games
 
 ```text title="Prompt"
 Get the data for the seven games and save what the page needs. Then give me a table with one row per game: opponent, minutes he played, passes he received, passes he made, dribbles tried and won, shots, and passes that led to a shot. Tell me how you worked out his minutes, and anything odd in the data. Don't build the page yet.
 ```
-
-You should get back something like this. The agent's table had a few more columns.
 
 | Game               | Minutes | Passes received |
 | ------------------ | ------- | --------------- |
@@ -109,13 +90,9 @@ You should get back something like this. The agent's table had a few more column
 | France             | 95      | 34              |
 | **England, final** | **91**  | **39**          |
 
-The minutes include stoppage time, which is why one game shows 96. The agent also pointed out two
-things that shaped the rest of the page. Albania was only 24 minutes, too short to compare with a full
-game. And Georgia was far busier than any other game, so an average of his earlier games would be
-misleading. That's why step 6 shows every game as its own dot.
-
-**Check:** pick one game and compare the minutes with a match report you trust. Expect a
-few more here, because stoppage time is counted.
+Minutes include stoppage time. Two games stand out. Albania was a short appearance off the bench, so
+we leave it out of the comparison later. Georgia was his busiest by far, and would drag any average up
+with it. That's why the page shows each game separately.
 
 ## 3. Lay out the page
 
@@ -125,13 +102,8 @@ Lay out the page: a header with his name as fans know it, the match, the score a
 Dark background, white and grey text, his marks in yellow (#ca8a04). Nothing smaller than 14px, no shadows, no heavy bold. At the bottom, credit StatsBomb and print this line: "Tutorial example built from public data. Not sent to, or endorsed by, the player or his club."
 ```
 
-Designing for the phone first keeps the page short. If a chart doesn't make sense at the width of a
-phone, a player won't get anything from it.
-
-The line at the bottom is for our example. On your own page, replace it with who made the sheet and
-who it's for.
-
-**Check:** four empty panels in one column on the phone, and one A4 page on the laptop.
+Design it for the phone, because that's where he'll read it. The line at the bottom is for our example.
+On yours, say who made the page and who it's for.
 
 ## 4. Where you got the ball
 
@@ -143,22 +115,14 @@ Fill in the first panel: a pitch with a mark for every pass he received, with th
   slug="vibe-code-a-player-feedback-page"
   name="s04"
   alt="The first panel, beside a second one still empty. A pitch with 39 marks, 22 circles for the first half and 17 diamonds for the second. Most are on the right, and 26 are in the final third"
-  caption="Every pass he received in the final."
+  caption="Every pass he received in the final. Circles are the first half, diamonds the second."
   desktop={[726, 355]}
   phone={[366, 406]}
 />
 
-Asking for different shapes as well as colours means the two halves can still be told apart by a
-colour-blind reader, or on a black-and-white printout.
+This is the chart to start the conversation with. In the first half he stayed wide: 16 of the 22 passes he received were wider than the penalty area. After half-time he came inside, and 8 of 17 found him within its width. He also got the ball higher up. Before the break, 13 of 22 were in the final third. After it, 13 of 17 were.
 
-<Callout title="What went wrong">
-  In the agent's first version, the second-half diamonds were solid and hid some of the first-half
-  circles. Its automatic checks passed. It only noticed when it looked at its own screenshot, then
-  switched to outlined diamonds.
-</Callout>
-
-**Check:** the marks sit on the side of the pitch where your player plays. Yamal is a right winger, and
-nearly all of his are on the right.
+Was that the plan, or did he find the space himself? He can tell you.
 
 ## 5. What you did next
 
@@ -166,13 +130,9 @@ nearly all of his are on the right.
 Fill in the second panel. For every pass he received, find the next thing he did with the ball before anyone else touched it, and sort it: a pass that reached a teammate, a pass that didn't, a shot, won a foul, or lost the ball (tackled, a bad touch, or a dribble that failed). Show them as bars with counts. They must add up to the number in the first panel. If some don't fit, show them as "other" and list each with its minute instead of forcing them into a bar.
 ```
 
-Read this answer closely, because it's where the page nearly became unfair. The agent counted six lost
-balls, as we'd asked, and then told us that Spain had kept two of them. Luke Shaw stopped a dribble and
-the ball went out for a Spain throw-in. Shaw also tackled him near the goal line, and Spain won a
-corner.
-
-By our definition those were losses. A player would call them a throw-in and a corner, and he'd be
-right. So we sent one more line:
+The first version of this panel was unfair to him. It said he lost the ball six times, but Spain kept
+it after two of those: one went out for a Spain throw-in, the other for a corner. No player would call
+that losing the ball. So we asked for a change:
 
 ```text title="Prompt"
 Good catch on the two that Spain kept. Count the ball as lost only if England had it next, and put the other two in their own bar called "Stopped, but Spain kept it". Call his teammate Dani Carvajal. Don't change anything else.
@@ -182,15 +142,12 @@ Good catch on the two that Spain kept. Count the ball as lost only if England ha
   slug="vibe-code-a-player-feedback-page"
   name="s05"
   alt="Six bars: pass that reached a teammate 22, pass that didn't 9, shot 2, won a foul 0, stopped but Spain kept it 2, lost the ball 4"
-  caption="The second panel after our follow-up."
+  caption="What he did after each pass he received."
   desktop={[726, 355]}
   phone={[366, 434]}
 />
 
-Whenever you count something negative about a player, ask to see each one before it goes on the page.
-It takes a minute, and it's better than having the player find the mistake.
-
-**Check:** the bars add up to the number of passes in the first panel. Ours add up to 39.
+If you count something negative about a player, look at each one before he does.
 
 ## 6. Big moments, and earlier games
 
@@ -205,24 +162,18 @@ You against your earlier games: one row each for passes received in the final th
   name="s06"
   wide
   alt="Left, seven moments from 27 to 82 minutes, including the pass to Nico Williams for the goal at 47. Right, four rows of dots per 90 minutes. In the final: 26 passes received in the final third, 3 passes that led to a shot, 2 shots and 0 dribbles won"
-  caption="The last two panels as they are on the finished page, after the second follow-up in step 7."
+  caption="His key moments, and the final beside his earlier games, as they ended up after the changes in step 7."
   desktop={[726, 329]}
   phone={[366, 794]}
 />
 
-"Per 90 minutes" scales each game to a full match, so 65 minutes against Germany can sit beside 95
-against France. It also stretches small numbers. Two dribbles won in 65 minutes becomes 2.8 per 90,
-and nobody wins 0.8 of a dribble. Use these rows to see whether a game was unusual for him, not to
-grade it.
+In the last panel, the big mark is the final and each ring is an earlier game. "Per 90 minutes" scales every
+game to a full match, so 65 minutes against Germany can sit beside 95 against France.
 
-Read the marks like this: the big one is the final, and each ring is an earlier game. He received more
-passes in the final third than in four of the five games shown. He won no dribbles, which had happened
-in only one of them.
+He got the ball in the final third more than in four of the five earlier games. What was missing was
+the dribble. He won none, and that had only happened once before, against France.
 
-**Check:** find two of the listed minutes on the video. The list uses the minute you'd see in a match
-report, so 47' means the clock reads 46-something.
-
-## 7. Feedback and checks
+## 7. Write the feedback
 
 ```text title="Prompt"
 Write the feedback: two things to keep doing and one to look at on the video. The one to look at must be something where the final was below his own earlier games, and written as a question, not a verdict. Each needs a number from the page and a minute to watch. Describe actions only, never effort or attitude. This is one match, so say so.
@@ -234,7 +185,7 @@ Then check the page before I send it:
 - Read the feedback again and fix anything that claims too much.
 ```
 
-This is what came back:
+This came back:
 
 > **Keep doing: taking the ball in the final third.** You received 26 of your 39 passes there. Watch
 > 66': you take it there, carry it into the box and your shot is saved.
@@ -247,25 +198,14 @@ This is what came back:
 >
 > This is one match, so it's a starting point for a chat, not a full picture of how you play.
 
-The prompt asks for a question because the numbers can't answer it. They show that two dribbles
-failed. They don't show whether he had a teammate free, or whether his coach had told him to run at
-Shaw all night. The player knows, so ask him.
+The last point is a question because the numbers can't answer it. They show two dribbles that failed.
+They don't show whether a teammate was free, or whether his coach had told him to run at Shaw all
+night.
 
-<Callout title="What went wrong">
-  The first draft of that question ended "what other options did you have?", which hints that he
-  chose wrong. The agent caught it when it read the feedback back, as the last check asks, and
-  changed it.
-</Callout>
-
-The agent's second script matched every number on the page. It was still written by the same agent
-using the same definitions, though, so check a few numbers yourself.
-
-### Read it as the player
-
-The checks passed, and the page still wasn't ready. Reading it as Yamal would, three things were
-confusing. One panel said 26 passes in the final third and another said 25.8, because the second was
-per 90 minutes. The page said he lost the ball four times without saying when. And two of the earlier
-games were hidden behind the big mark. So we sent a second follow-up:
+Then read the page as if you were him. We did, and three things didn't make sense. It said 26 passes
+in one place and 25.8 in another, because one was per 90 minutes. It said he'd lost the ball four
+times, but not when. And some of his earlier games were hidden behind the big mark. One more message
+fixed all three:
 
 ```text title="Prompt"
 I read the page as if I were the player, and three things would confuse me. Fix these and don't change anything else:
@@ -275,28 +215,23 @@ I read the page as if I were the player, and three things would confuse me. Fix 
 Then run all your checks again and make a new feedback.pdf.
 ```
 
-A script can tell you a number is right. It can't tell you that a 17-year-old will ask why he made 0.8
-of a pass. Read the finished page once as the person you're giving it to.
+Before you send it, watch every clip you've mentioned. The agent has read the data, but it hasn't seen
+the game.
 
-**Check:** watch every clip you mention before you send the page. The agent has read the data, but it
-hasn't seen the game. Then send the PDF, or the HTML file if he'll read it on his phone.
+## If your player is under 18
 
-## Before you use this with your own players
-
-Many of you work with players under 18, so sort these out first:
-
-- **Ask before you upload.** These apps send what you give them to the AI company. Check your club or
-  school's safeguarding and data rules before you give one a young player's name or data. Until you
-  have an answer, build the page with made-up data, and swap in the real file once you have permission.
-- **Send it privately.** It's one player's feedback, so it doesn't belong in the team group chat.
-- **Talk it through.** The page says it's a starting point for a chat. Use it that way.
+- **Ask first.** What you give these apps goes to the company that runs them. Check your club or
+  school's safeguarding and data rules before you use a young player's name or data. You can build the
+  page with made-up data while you wait for an answer.
+- **Keep it private.** It's his feedback, so it goes to him and not the team chat.
+- **Talk it through.** The page is there to start a conversation.
 
 ## Make it your own
 
-- **Another position.** Change the counts in steps 5 and 6. For a centre-back, try passes into
-  midfield, headers won and clearances. For a goalkeeper, try shots faced and where their passes went.
-- **Your own data.** If your club has event data, give the agent those files instead of the match
-  numbers. If you log games by hand, a spreadsheet with the minute, the action and rough position on
-  the pitch should be enough for steps 4 to 6. We haven't run it that way yet.
-- **A run of games.** Keep the folder. After the next match, ask the agent to make the same page for
-  the new game and add the last one to the comparison.
+- **Another position.** For a centre-back, try passes into midfield, headers won and clearances. For a
+  goalkeeper, try shots faced and where their passes went.
+- **Your own data.** Give the agent your match data in place of the match IDs in the first prompt. If you log games by
+  hand, a spreadsheet with the minute, the action and the position on the pitch should be enough for
+  steps 4 to 6. We haven't tried that yet.
+- **The next game.** Keep the folder. After the next match, ask for the same page with this one added
+  to his earlier games.
