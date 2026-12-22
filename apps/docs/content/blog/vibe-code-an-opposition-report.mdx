@@ -33,21 +33,16 @@ where they can be hurt, and three things to tell the players. All you have is En
 games.
 
 Three games is very little to go on, and it's easy to turn one good half into "they always do this".
-So the page shows all three games behind every total, and the coaches can judge for themselves.
-
-We know what happened next, so at the end we check the report against the match. Some of it held up and some of it didn't.
+So the page shows all three behind every total. At the end we check it against the match, and not all of it held up.
 
 ## What you need
 
-- The [Claude desktop app](https://claude.com/download) on a paid plan, or the
-  [Codex app](https://developers.openai.com/codex/app) on a ChatGPT plan that includes it. Both are
-  coding agents: you describe what you want, and they write the code. We used Claude for this one and haven't run it in Codex. If you use Codex, change `CLAUDE.md` to `AGENTS.md` in the first prompt and add `--dir .agents/skills` to the end of its install command.
-- A new, empty folder, opened in the app. [Part 1](/blog/vibe-code-a-post-match-report#what-you-need)
-  shows how.
-- About half an hour, most of it spent reading what comes back.
+A coding agent, which is an app that writes the code while you describe what you want, and about half
+an hour. [Part 1](/blog/vibe-code-a-post-match-report#what-you-need) shows how to set up Claude or
+Codex. We used Claude for this one and haven't run it in Codex.
 
-The match data is [StatsBomb's](https://github.com/statsbomb/open-data), and it's free. Send the
-prompts one at a time and read each answer before you send the next.
+Send the prompts one at a time and read each answer before you send the next. The data is free, from
+[StatsBomb](https://github.com/statsbomb/open-data).
 
 ## 1. Set the rules
 
@@ -70,6 +65,7 @@ The rule that matters most is "nothing that happened later". The AI has read abo
 scouting report that already knows the result is no use to anyone.
 
 The PitchKit paragraph gives the agent its pitches and charts, so you can paste it as it is.
+In Codex, change `CLAUDE.md` to `AGENTS.md` and add `--dir .agents/skills` to the install command.
 
 ## 2. Look at the games first
 
@@ -87,7 +83,7 @@ xG, or expected goals, adds up the chance of each shot going in. A penalty is wo
 hopeful one from 25 yards about 0.03.
 
 Only five shots against Serbia looks poor until you see that England were ahead for 84 of the 96
-minutes. They may have been happy to sit on the lead. Against Slovenia they never had one. Keep that in mind for every number below.
+minutes. They may have been happy to sit on the lead. Against Slovenia they never had one.
 
 ## 3. Lay out the page
 
@@ -97,8 +93,7 @@ Lay out the page: a header saying who we play and which games this covers, a str
 Dark background, white and grey text, England in blue (#3b82f6) and their opponents in grey. Nothing smaller than 13px, no shadows, no heavy bold. Credit StatsBomb at the bottom.
 ```
 
-This gives you an empty page with a space for each chart. Deciding what goes on it is your job, so
-swap a panel here if your coaches would ask for something else.
+You get an empty page with a space for each chart. Swap a panel here if your coaches would ask for something else.
 
 ## 4. Who plays
 
@@ -153,8 +148,7 @@ A third of England's xG came from two Kane chances: the goal against Denmark and
 
 At the other end, England gave up 26 shots but little of real quality. Eighteen were from outside the box, though Hjulmand scored one of them for Denmark.
 
-There's no official definition of a set-piece shot. We used 10 seconds from a corner or free kick.
-Yours can be different, as long as it's the same for every game and written on the page. Ours leaves out throw-ins, which matters later.
+There's no official definition of a set-piece shot, so pick one and use it for every game. Ours leaves out throw-ins, which matters later.
 
 ## 7. Tell the players
 
@@ -178,11 +172,10 @@ These came back:
 > 3. **Get into the box before shooting.** Opponents had 26 shots worth 1.15 xG (0.25, 0.73, 0.16),
 >    most from outside the box in 3 of 3 games. One of those went in, but don't rely on it.
 
-The second one began as advice about defending corners. But corners had led to an England shot in only
-one of the three games, and free kicks in all of them. The "only true once" line in the prompt caught
-it, and the advice changed.
+The second one began as advice about corners, but they had led to an England shot in only one game. Free kicks had done it in all three.
 
-Read your own takeaways to another coach before they go out. If the answer to "how do you know?" isn't on the page, add it or cut the line. Our third one is borderline: you have to count the shots outside the box on the map.
+Before yours go out, ask "how do we know?" of each one. If the answer isn't on the page, add it or cut
+the line. Our third is borderline: you have to count the shots outside the box on the map.
 
 ## After the match
 
@@ -204,9 +197,7 @@ and it was gone by the fourth.
 The equaliser wasn't on the page at all. Five minutes into stoppage time, Walker took a long throw,
 Guéhi flicked it on and Bellingham scored. We hadn't counted throw-ins, so we went back to see if we'd missed a warning. We hadn't: Walker didn't throw one ball into the box in the group games.
 
-England also hadn't been behind for a minute before they met Slovakia, and they hadn't played extra
-time. No chart could show how they'd respond. The most useful line we left off the report is a plain
-one: "Not seen yet: England behind, or in extra time."
+England also hadn't been behind for a minute in the group, or played extra time. The most useful line we left off the report is a plain one: "Not seen yet: England behind, or in extra time."
 
 ## Make it your own
 
@@ -215,7 +206,5 @@ one: "Not seen yet: England behind, or in extra time."
   the pitch, should be enough for steps 5 and 6. We haven't tried that yet.
 - **Your coaches' questions.** Swap in how they build from goal kicks, where they win the ball back, or
   what changes when they go behind.
-- **Your own check.** Send the last prompt after you've played them. You'll learn which parts of your
-  report to trust next time.
 
 Next in the series: [part 3, a feedback page for one player](/blog/vibe-code-a-player-feedback-page).

@@ -37,15 +37,12 @@ without the ball. With your own player, you'd know both.
 
 ## What you need
 
-- The [Claude desktop app](https://claude.com/download) on a paid plan, or the
-  [Codex app](https://developers.openai.com/codex/app) on a ChatGPT plan that includes it. Both are
-  coding agents: you describe what you want, and they write the code. We used Claude for this one and haven't run it in Codex. If you use Codex, change `CLAUDE.md` to `AGENTS.md` in the first prompt and add `--dir .agents/skills` to the end of its install command.
-- A new, empty folder, opened in the app. [Part 1](/blog/vibe-code-a-post-match-report#what-you-need)
-  shows how.
-- About half an hour, most of it spent reading what comes back.
+A coding agent, which is an app that writes the code while you describe what you want, and about half
+an hour. [Part 1](/blog/vibe-code-a-post-match-report#what-you-need) shows how to set up Claude or
+Codex. We used Claude for this one and haven't run it in Codex.
 
-The match data is [StatsBomb's](https://github.com/statsbomb/open-data). Send the prompts one at a
-time and read each answer before you send the next.
+Send the prompts one at a time and read each answer before you send the next. The data is free, from
+[StatsBomb](https://github.com/statsbomb/open-data).
 
 ## 1. Set the rules
 
@@ -73,6 +70,7 @@ Three of these rules make it a page for a player:
   he's more likely to accept.
 
 The PitchKit paragraph gives the agent its pitches and charts, so you can paste it as it is.
+In Codex, change `CLAUDE.md` to `AGENTS.md` and add `--dir .agents/skills` to the install command.
 
 ## 2. Look at his games
 

@@ -4,11 +4,27 @@ import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Children, isValidElement, type ReactNode } from "react";
 import { CodeBlock, Pre } from "fumadocs-ui/components/codeblock";
+import { PromptBlock } from "@/components/blog/prompt-block";
 import { ReportLink } from "@/components/blog/report-link";
 import { StageShot } from "@/components/blog/stage-shot";
 import { blog, formatPostDate } from "@/lib/source";
 import { SITE_URL, X_HANDLE } from "@/lib/site";
+
+/** Prompts longer than this many characters start folded. */
+const PROMPT_FOLD_LENGTH = 400;
+
+/** Characters of text in a rendered code block, whose lines are nested highlighter spans. */
+function textLength(node: ReactNode): number {
+  return Children.toArray(node).reduce<number>((total, child) => {
+    if (typeof child === "string") return total + child.length;
+    if (isValidElement<{ children?: ReactNode }>(child)) {
+      return total + textLength(child.props.children);
+    }
+    return total;
+  }, 0);
+}
 
 export default async function BlogPost(props: { params: Promise<{ slug: string }> }) {
   const { slug } = await props.params;
@@ -44,28 +60,18 @@ export default async function BlogPost(props: { params: Promise<{ slug: string }
         <MDXContent
           components={{
             ...defaultMdxComponents,
-            // Prompts are prose: they wrap instead of scrolling sideways on a phone, and
-            // are set in the body font. Commands (no title) stay monospaced and unwrapped.
-            pre: (props) => {
-              const isPrompt = props.title === "Prompt";
-              return (
-                <CodeBlock
+            // Commands (no title) stay monospaced and unwrapped.
+            pre: (props) =>
+              props.title === "Prompt" ? (
+                <PromptBlock
                   {...props}
-                  // A prompt is read in full, so don't cap it in a scroll box.
-                  viewportProps={isPrompt ? { className: "max-h-none" } : undefined}
-                >
-                  <Pre
-                    className={
-                      isPrompt
-                        ? "w-full font-sans text-[15px] leading-relaxed whitespace-pre-wrap break-words [&_code]:font-sans"
-                        : undefined
-                    }
-                  >
-                    {props.children}
-                  </Pre>
+                  foldable={textLength(props.children) > PROMPT_FOLD_LENGTH}
+                />
+              ) : (
+                <CodeBlock {...props}>
+                  <Pre>{props.children}</Pre>
                 </CodeBlock>
-              );
-            },
+              ),
             ReportLink,
             StageShot,
             Tab,
