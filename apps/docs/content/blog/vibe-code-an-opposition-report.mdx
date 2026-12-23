@@ -1,0 +1,210 @@
+---
+title: How to vibe code an opposition report
+description:
+  Seven prompts turn England's three Euro 2024 group games into a one-page report for their next
+  opponent. Then we check it against the match that followed.
+date: "2026-12-22"
+author: Yohahn Ribeiro
+series: Vibe coding football analysis
+part: 2
+report: england-report.html
+image: /blog/vibe-code-an-opposition-report/card.webp
+---
+
+<StageShot
+  slug="vibe-code-an-opposition-report"
+  name="hero"
+  alt="The one-page report on England: three takeaways across the top, the three group results with shots and xG, then four panels. They show the usual team in a 4-2-3-1, entries into the final third by lane (50 left, 20 centre, 77 right), England's 29 shots, and the 26 shots they gave up"
+  desktop={[1123, 793]}
+  phone={false}
+  wide
+/>
+
+<ReportLink
+  slug="vibe-code-an-opposition-report"
+  title="Open the full report"
+  description="The live version, laid out for your screen. Opens here, with a link back to this post."
+  pdf="england-report.pdf"
+/>
+
+It's June 2024. You're Slovakia's analyst, and England are next in the round of 16 at the Euros. Your
+coaches want one page: who plays, how England reach the final third (the last 40 yards of the pitch),
+where they can be hurt, and three things to tell the players. All you have is England's three group
+games.
+
+Three games is very little to go on, and it's easy to turn one good half into "they always do this".
+So the page shows all three behind every total. At the end we check it against the match, and not all of it held up.
+
+## What you need
+
+A coding agent, which is an app that writes the code while you describe what you want, and about half
+an hour. [Part 1](/blog/vibe-code-a-post-match-report#what-you-need) shows how to set up Claude or
+Codex. We used Claude for this one and haven't run it in Codex.
+
+Send the prompts one at a time and read each answer before you send the next. The data is free, from
+[StatsBomb](https://github.com/statsbomb/open-data).
+
+## 1. Set the rules
+
+```text title="Prompt"
+I'm Slovakia's match analyst at Euro 2024. We play England next, in the round of 16, and I want a one-page opposition report for our coaches. Use StatsBomb's free data for England's three group games: Serbia (match 3930163), Denmark (3930171) and Slovenia (3930181). It should be one HTML file I can email, print on one A4 landscape page, and read on a phone.
+
+Use PitchKit for the charts: install @pitchkit/react, @pitchkit/core and @pitchkit/data-providers, run `npx @pitchkit/react skills install`, and read the skill before writing any PitchKit code. Don't guess PitchKit's API.
+
+Save these rules to CLAUDE.md and follow them at every step:
+- Every number comes from these three games, worked out in code. Nothing from memory, and nothing that happened later in the tournament.
+- Next to every total or average, show the three games behind it.
+- Count things the same way in every game, and write the definition on the page.
+- Fetch the data once and build it into the file, so it works offline.
+- After every change, take screenshots on a laptop (1280px) and a phone (375px), look at both, and fix anything wrong before you stop.
+
+Only set up the project and save the rules for now. Don't build the page yet: I'll take you through it one step at a time.
+```
+
+The rule that matters most is "nothing that happened later". The AI has read about Euro 2024, and a
+scouting report that already knows the result is no use to anyone.
+
+The PitchKit paragraph gives the agent its pitches and charts, so you can paste it as it is.
+In Codex, change `CLAUDE.md` to `AGENTS.md` and add `--dir .agents/skills` to the install command.
+
+## 2. Look at the games first
+
+```text title="Prompt"
+Get the data for the three games and save what the report needs. Then give me a table with one row per game: score, England's shots and xG, and the opponent's shots and xG. For each game, tell me how long England were ahead, level and behind. Tell me if anything makes the games unfair to compare, such as extra time or a red card, and anything odd in the data. Don't build the page yet.
+```
+
+| Game          | England: shots (xG) | Opponent: shots (xG) |
+| ------------- | ------------------- | -------------------- |
+| Serbia, 1–0   | 5 (0.56)            | 6 (0.25)             |
+| Denmark, 1–1  | 12 (1.17)           | 16 (0.73)            |
+| Slovenia, 0–0 | 12 (0.76)           | 4 (0.16)             |
+
+xG, or expected goals, adds up the chance of each shot going in. A penalty is worth about 0.8, and a
+hopeful one from 25 yards about 0.03.
+
+Only five shots against Serbia looks poor until you see that England were ahead for 84 of the 96
+minutes. They may have been happy to sit on the lead. Against Slovenia they never had one.
+
+## 3. Lay out the page
+
+```text title="Prompt"
+Lay out the page: a header saying who we play and which games this covers, a strip with the three results and each side's shots and xG, then four empty panels: their team, how they get into the final third, their shots, and the shots they give up. Leave space at the top for three takeaways. On a laptop, show the A4 landscape page. On a phone, everything stacks in one column. If the page gets full, shrink charts and move notes to a footer rather than drop anything.
+
+Dark background, white and grey text, England in blue (#3b82f6) and their opponents in grey. Nothing smaller than 13px, no shadows, no heavy bold. Credit StatsBomb at the bottom.
+```
+
+You get an empty page with a space for each chart. Swap a panel here if your coaches would ask for something else.
+
+## 4. Who plays
+
+```text title="Prompt"
+Fill in the team panel: a pitch with the eleven players who started most often, in the formation and positions StatsBomb lists for them, each labelled with the name fans use and how many of the three games they started. If that exact eleven never started together, say so under the pitch. Then list every change to the starting XI from one game to the next, and the substitutes who came on in more than one game, with the minutes they came on.
+```
+
+England are settled: a 4-2-3-1 in every game, with ten players starting all three. The one open place
+is beside Rice in midfield. Alexander-Arnold had it twice, Gallagher started against Slovenia, and
+Mainoo replaced Gallagher at half-time.
+
+## 5. How they get into the final third
+
+```text title="Prompt"
+Fill in the final-third panel. Count every completed England pass or carry that starts outside the final third (the last 40 yards) and ends inside it, free kicks and throw-ins included. Sort each by the lane where it ends: left, centre or right from England's point of view, with the pitch's width split into three equal lanes. Draw one pitch with the three lanes shaded and the total in each, not an arrow for every pass. Under it, add a small table with one row per game, and the three players who did it most.
+```
+
+<StageShot
+  slug="vibe-code-an-opposition-report"
+  name="s05"
+  alt="The team panel beside the final-third panel. England got into the final third 50 times on the left, 20 in the centre and 77 on the right. Walker did it most, with 28"
+  caption="Every total has the three games listed under it."
+  desktop={[549, 501]}
+  phone={[378, 483]}
+/>
+
+England's right was their busiest side in all three games, and Walker got them there more than anyone.
+
+The left went up and down: 18 entries, then 8, then 24. Trippier explains the last one. He took England into the final third 11 times against Slovenia, and once in each of the other two games. A total of 50 would have hidden all of that, which is why the table lists each game.
+
+Before you trust a chart like this, check left and right with a player you know. Walker is the right
+back, so most of his entries should be on the right.
+
+## 6. Shots, both ways
+
+```text title="Prompt"
+Fill in the two shot panels on half pitches: England's shots, and the shots England gave up, all three games together. Draw both maps attacking the same way. Bigger circles for bigger chances, goals in white, set-piece shots drawn as rings. A shot counts as a set piece if it comes within 10 seconds of a corner or free kick in the same move. Tell me about any penalties and how you counted them.
+
+Under each map, add a small table with one row per game: shots, xG, and how many shots came from set pieces. Hovering or tapping on a shot shows the player, opponent, minute and xG. Check that tapping really works.
+```
+
+<StageShot
+  slug="vibe-code-an-opposition-report"
+  name="s06"
+  alt="Two half pitches. England had 29 shots worth 2.49 xG, 7 of them from set pieces. Their opponents had 26 shots worth 1.15 xG, 4 from set pieces, and most were from outside the box"
+  caption="Bigger circles are better chances. Rings are set pieces and white circles are goals."
+  desktop={[513, 344]}
+  phone={[378, 939]}
+/>
+
+A third of England's xG came from two Kane chances: the goal against Denmark and a miss against Slovenia. Together they were worth 0.85 of the 2.49.
+
+At the other end, England gave up 26 shots but little of real quality. Eighteen were from outside the box, though Hjulmand scored one of them for Denmark.
+
+There's no official definition of a set-piece shot, so pick one and use it for every game. Ours leaves out throw-ins, which matters later.
+
+## 7. Tell the players
+
+```text title="Prompt"
+Write three things our coaches should tell the players. Each one needs a number from the page, how many of the three games it was true in, and what to do about it. If something was only true once, don't use it, and don't claim more than three games can show.
+
+Then check the report before I send it:
+- Work out every number again from the raw data with a separate script, and list anything that doesn't match the page.
+- Open it with the internet off and make sure everything shows.
+- Print it to report.pdf on one A4 landscape page and check it matches the laptop screenshot.
+- Read the takeaways again and fix anything that claims too much.
+```
+
+These came back:
+
+> 1. **Protect our left.** 77 of England's 147 final-third entries ended on their right (24, 25, 28),
+>    the busiest lane in 3 of 3 games. Our left winger tracks Walker, who had the most: 28 (10, 9, 9).
+> 2. **No cheap fouls in our half.** 7 of England's 29 shots came from set pieces (2, 1, 4). None went
+>    in, but a free kick led to a shot in 3 of 3 games. Stay on your feet, and mark up fast when we do
+>    foul.
+> 3. **Get into the box before shooting.** Opponents had 26 shots worth 1.15 xG (0.25, 0.73, 0.16),
+>    most from outside the box in 3 of 3 games. One of those went in, but don't rely on it.
+
+The second one began as advice about corners, but they had led to an England shot in only one game. Free kicks had done it in all three.
+
+Before yours go out, ask "how do we know?" of each one. If the answer isn't on the page, add it or cut
+the line. Our third is borderline: you have to count the shots outside the box on the map.
+
+## After the match
+
+England won 2–1 after extra time. So we asked:
+
+```text title="Prompt"
+We've played the match (3941017). For this answer only, you may use it. Don't change the report or its numbers. Take each takeaway and each panel in turn and tell me plainly what held up and what didn't, looking at the first 90 minutes and extra time separately. Then tell me what three games could never have shown us.
+```
+
+- **Protect our left: only just.** In normal time England came down their right 24 times and their left 22. Walker, the player we'd told our winger to track, did it three times.
+- **No cheap fouls in our half: yes.** Slovakia gave away a free kick by their own corner flag in the
+  first minute of extra time. Five seconds after it was taken, Kane headed in the winner.
+- **Get into the box before shooting: yes.** Slovakia's goal came from inside the box, and so did
+  nearly all of their xG.
+
+Walker is the lesson. Nine or ten entries in every group game is as steady as three games can look,
+and it was gone by the fourth.
+
+The equaliser wasn't on the page at all. Five minutes into stoppage time, Walker took a long throw,
+Guéhi flicked it on and Bellingham scored. We hadn't counted throw-ins, so we went back to see if we'd missed a warning. We hadn't: Walker didn't throw one ball into the box in the group games.
+
+England also hadn't been behind for a minute in the group, or played extra time. The most useful line we left off the report is a plain one: "Not seen yet: England behind, or in extra time."
+
+## Make it your own
+
+- **Your next opponent.** Give the agent your own match data in place of the match IDs in the first prompt. If you log
+  games by hand, a spreadsheet of final-third entries and shots, with the player and the position on
+  the pitch, should be enough for steps 5 and 6. We haven't tried that yet.
+- **Your coaches' questions.** Swap in how they build from goal kicks, where they win the ball back, or
+  what changes when they go behind.
+
+Next in the series: [part 3, a feedback page for one player](/blog/vibe-code-a-player-feedback-page).

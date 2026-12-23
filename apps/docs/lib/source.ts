@@ -12,9 +12,14 @@ export const blog = loader({
   source: toFumadocsSource(blogPosts, []),
 });
 
-/** Newest first. Dates are ISO strings, so they sort lexically. */
+/**
+ * Newest first. Dates are ISO strings, so they sort lexically. Parts of a series published on the
+ * same day list the later part first.
+ */
 export const blogPostsByDate = () =>
-  [...blog.getPages()].sort((a, b) => b.data.date.localeCompare(a.data.date));
+  [...blog.getPages()].sort(
+    (a, b) => b.data.date.localeCompare(a.data.date) || (b.data.part ?? 0) - (a.data.part ?? 0),
+  );
 
 /** "23 November 2026". Formatted as UTC so the server and the browser agree. */
 export const formatPostDate = (iso: string) =>
